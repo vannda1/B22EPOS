@@ -10,17 +10,28 @@ public class UserControl {
     private JButton deleteButton;
     private JButton searchButton;
     private JButton backButton;
+    private JTable table1;
 
     public UserControl(int userID){
         JFrame frame=new JFrame("User Control");
         frame.setExtendedState(Frame.MAXIMIZED_BOTH);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.add(mainPanel);
+        String sql="select * from tblUser";
+        User.setUserToTable(table1,sql);
+
         frame.setVisible(true);
         backButton.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 AdminDashboard admin= new AdminDashboard();
+                frame.setVisible(false);
+            }
+        });
+        addNewButton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                AddNewUser newUser=new  AddNewUser(userID);
                 frame.setVisible(false);
             }
         });
