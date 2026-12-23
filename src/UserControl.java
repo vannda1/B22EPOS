@@ -11,6 +11,7 @@ public class UserControl {
     private JButton searchButton;
     private JButton backButton;
     private JTable table1;
+    private int recordeID=0;
 
     public UserControl(int userID){
         JFrame frame=new JFrame("User Control");
@@ -33,6 +34,16 @@ public class UserControl {
             public void mouseClicked(MouseEvent e) {
                 AddNewUser newUser=new  AddNewUser(userID);
                 frame.setVisible(false);
+            }
+        });
+        table1.addMouseListener(new MouseAdapter() {
+        });
+        table1.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                recordeID=Integer.parseInt(
+                        table1.getValueAt(table1.getSelectedRow(),0)+"");
+                System.out.println(recordeID);
             }
         });
     }

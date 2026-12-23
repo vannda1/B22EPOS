@@ -27,6 +27,31 @@ public class AddNewUser {
                 frame.setVisible(false);
             }
         });
+        saveButton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if(txtName.getText().equals("")){
+                    txtName.setText("invalid name");
+                    txtName.setToolTipText("invalid name");
+                }else if(txtEmail.getText().equals("")){
+                   txtEmail.setText("invalid email");
+                }else if(txtPwd.getText().equals("")){
+                    txtPwd.setText("invalid password");
+                }else{
+                    int result=User.registerNewUser(txtName.getText(),
+                            cboSex.getSelectedItem().toString(),
+                            txtEmail.getText(),
+                            txtPwd.getText(),
+                            cboUserType.getSelectedItem().toString());
+                    if(result>0){
+                        JOptionPane.showMessageDialog(saveButton,
+                                "one record saved!");
+                        UserControl userControl=new UserControl(uid);
+                        frame.dispose();
+                    }
+                }
+            }
+        });
     }
 
 
