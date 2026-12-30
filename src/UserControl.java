@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -11,6 +13,7 @@ public class UserControl {
     private JButton searchButton;
     private JButton backButton;
     private JTable table1;
+    private JTextField txtSearch;
     private int recordeID=0;
 
     public UserControl(int userID){
@@ -44,6 +47,33 @@ public class UserControl {
                 recordeID=Integer.parseInt(
                         table1.getValueAt(table1.getSelectedRow(),0)+"");
                 System.out.println(recordeID);
+            }
+        });
+        deleteButton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int result=User.deleteUser(recordeID);
+                if(result>0){
+                    JOptionPane.showMessageDialog(frame,"one record deleted!");
+                    User.setUserToTable(table1,"select * from tblUser");
+                }
+            }
+        });
+        txtSearch.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyReleased(KeyEvent e) {
+                String sql="select top 10 * from tbluser where userid like'%" + txtSearch.getText()+"%'  " +
+                        " OR userName like'%"+txtSearch.getText()+"%' " +
+                        " Or userEmail like'%"+txtSearch.getText()+"%' " +
+                        " OR userType like'%"+txtSearch.getText()+"%'";
+                User.setUserToTable(table1,sql);
+            }
+        });
+        editButton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                EditUser editUser= new EditUser(userID,recordeID);
+                frame.setVisible(false);
             }
         });
     }
